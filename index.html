@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-header"><div><h1 id="title">Welcome</h1><div class="muted" id="subtitle"></div></div></div>
+      <div class="card state">Dashboard and applications arrive in the next milestones.</div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    initPage().then((user) => {
+      if (!user) return;
+      document.getElementById('title').textContent = 'Welcome, ' + user.name;
+      document.getElementById('subtitle').textContent = 'Signed in as ' + user.role;
+    });
+  </script>
+</body>
+</html>

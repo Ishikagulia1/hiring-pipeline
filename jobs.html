@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job openings – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-header">
+        <div><h1>Job openings</h1><div class="muted">Create and manage open roles</div></div>
+        <button class="btn btn-primary" id="new-btn">+ New opening</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-archived="false">Active</button>
+        <button class="tab" data-archived="true">Archived</button>
+      </div>
+
+      <div class="msg-error" id="page-error"></div>
+      <div class="card table-wrap" style="padding:0" id="list"></div>
+    </main>
+  </div>
+
+  <dialog id="job-dialog">
+    <form id="job-form">
+      <h2 id="dialog-title" style="margin-top:0">New job opening</h2>
+      <label for="f-title">Title</label>
+      <input id="f-title" maxlength="120" required>
+      <label for="f-department">Department</label>
+      <input id="f-department" maxlength="80" required>
+      <label for="f-status">Status</label>
+      <select id="f-status"><option value="open">Open</option><option value="closed">Closed</option></select>
+      <label for="f-description">Description</label>
+      <textarea id="f-description" maxlength="5000"></textarea>
+      <div class="msg-error" id="form-error"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/jobs.js"></script>
+</body>
+</html>
