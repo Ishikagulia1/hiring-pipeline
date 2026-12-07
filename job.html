@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job opening – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pipeline.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <a class="back-link" href="/jobs.html">← All job openings</a>
+      <div class="msg-error" id="page-error"></div>
+      <div id="job-header"></div>
+      <div class="card table-wrap" style="padding:0" id="list"></div>
+    </main>
+  </div>
+
+  <dialog id="app-dialog">
+    <form id="app-form">
+      <h2 style="margin-top:0">Add application</h2>
+      <label for="f-name">Candidate name</label>
+      <input id="f-name" maxlength="120" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" type="email" maxlength="254" required>
+      <label for="f-source">Source</label>
+      <select id="f-source"></select>
+      <label for="f-notes">Notes</label>
+      <textarea id="f-notes" maxlength="5000"></textarea>
+      <div class="msg-error" id="form-error"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-btn">Add application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline-ui.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/job.js"></script>
+</body>
+</html>

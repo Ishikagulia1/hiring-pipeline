@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pipeline.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="msg-error" id="page-error"></div>
+      <div id="content"><div class="state">Loading...</div></div>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2 style="margin-top:0">Edit candidate</h2>
+      <label for="e-name">Candidate name</label>
+      <input id="e-name" maxlength="120" required>
+      <label for="e-email">Email</label>
+      <input id="e-email" type="email" maxlength="254" required>
+      <label for="e-source">Source</label>
+      <select id="e-source"></select>
+      <label for="e-notes">Notes</label>
+      <textarea id="e-notes" maxlength="5000"></textarea>
+      <div class="msg-error" id="edit-error"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="edit-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reject-dialog">
+    <form id="reject-form">
+      <h2 style="margin-top:0">Reject this application?</h2>
+      <p class="muted">The application is kept and can be reinstated to its current stage later. This will be recorded in the timeline and cannot be edited afterwards.</p>
+      <label for="r-reason">Reason (optional)</label>
+      <textarea id="r-reason" maxlength="1000"></textarea>
+      <div class="msg-error" id="reject-error"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="reject-cancel">Cancel</button>
+        <button type="submit" class="btn btn-danger">Reject</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline-ui.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/application.js"></script>
+</body>
+</html>
