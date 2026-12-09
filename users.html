@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pipeline.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-header">
+        <div><h1>Users</h1><div class="muted">Recruiter and interviewer accounts</div></div>
+        <button class="btn btn-primary" id="new-btn">+ Add user</button>
+      </div>
+      <div class="msg-error" id="page-error"></div>
+      <div class="card table-wrap" style="padding:0" id="list"></div>
+    </main>
+  </div>
+
+  <dialog id="user-dialog">
+    <form id="user-form">
+      <h2 style="margin-top:0">Add user</h2>
+      <label for="u-name">Name</label><input id="u-name" maxlength="120" required>
+      <label for="u-email">Email</label><input id="u-email" type="email" maxlength="254" required>
+      <label for="u-password">Password (min 8 characters)</label><input id="u-password" type="password" minlength="8" maxlength="100" required autocomplete="new-password">
+      <label for="u-role">Role</label>
+      <select id="u-role"><option value="interviewer">Interviewer</option><option value="recruiter">Recruiter</option></select>
+      <div class="msg-error" id="form-error"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline-ui.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applications – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pipeline.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-header">
+        <div><h1 id="page-title">Applications</h1><div class="muted" id="page-sub"></div></div>
+        <a class="btn" id="export-btn" href="/api/applications/export.csv" hidden style="text-decoration:none">Export open applications (CSV)</a>
+      </div>
+
+      <div class="filters">
+        <div><label for="f-q">Search name or email</label><input id="f-q" placeholder="e.g. priya or @gmail" maxlength="100"></div>
+        <div id="job-filter"><label for="f-job">Job opening</label><select id="f-job"><option value="">All openings</option></select></div>
+        <div><label for="f-stage">Stage</label><select id="f-stage"></select></div>
+        <div><label for="f-source">Source</label><select id="f-source"></select></div>
+        <div><label for="f-sort">Sort by</label>
+          <select id="f-sort">
+            <option value="applied">Applied date</option>
+            <option value="stage">Stage</option>
+            <option value="updated">Last update</option>
+          </select></div>
+        <button class="btn" id="dir-btn" title="Toggle sort direction">Newest first</button>
+      </div>
+
+      <div class="msg-error" id="page-error"></div>
+      <div class="bulk-bar" id="bulk-bar" hidden>
+        <strong id="bulk-count"></strong>
+        <button class="btn btn-sm btn-primary" id="bulk-advance">Advance selected</button>
+        <button class="btn btn-sm btn-danger" id="bulk-reject">Reject selected</button>
+        <button class="btn btn-sm" id="bulk-clear">Clear selection</button>
+      </div>
+
+      <div class="card" style="padding:0">
+        <div class="table-wrap" id="list"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+
+      <div class="card" id="results-card" style="margin-top:16px" hidden></div>
+    </main>
+  </div>
+
+  <dialog id="reject-dialog">
+    <form id="reject-form">
+      <h2 style="margin-top:0" id="reject-title">Reject selected applications?</h2>
+      <p class="muted">Each application is checked separately. Rejections are recorded in the timeline and can be reinstated later.</p>
+      <label for="r-reason">Reason (optional)</label>
+      <textarea id="r-reason" maxlength="1000"></textarea>
+      <div class="form-actions">
+        <button type="button" class="btn" id="reject-cancel">Cancel</button>
+        <button type="submit" class="btn btn-danger">Reject</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline-ui.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/applications.js"></script>
+</body>
+</html>

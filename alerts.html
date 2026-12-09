@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stalled alerts – HirePipe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pipeline.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-header"><div><h1>Stalled alerts</h1><div class="muted" id="sub">Applications sitting in one stage for more than 10 days</div></div></div>
+      <div class="msg-error" id="page-error"></div>
+      <div class="card table-wrap" style="padding:0" id="list"></div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline-ui.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/alerts.js"></script>
+</body>
+</html>
